@@ -1,6 +1,6 @@
 javascript:void(
 (function(){
-	const scriptVersion = '1.20261126.20';
+	const scriptVersion = '1.20261126.31';
 
 	console.clear();
 	console.log('rr.js start',`ver=${scriptVersion}`);
@@ -144,13 +144,17 @@ javascript:void(
 	
 	/** 特定のアンケートサイトによるひっかけ対策
 	 * ①pathnameが/ans/pc/processAnswer.php
+	 *  ①'  https://monitor.research-plus.net/enquete/?mid=
 	 * ②完全一致する単語があれば該当とする
 	 * ③1つのページ内に複数の当該単語があるケースがあり、それをすべてクリックする
 	 * */
-	if(location.pathname.startsWith('/ans/pc/processAnswer.php')){
+	if(location.pathname.startsWith('/ans/pc/processAnswer.php')
+	|| location.href.includes      ('//monitor.research-plus.net/enquete/?mid=')){
 		// 0.設問文を読み取る
 		//   Tampermonkeyによるハイライト処理の影響を除去するため、ハイライトキーワードはから文字にリプレース
-		const questionTitle = document.querySelector('.qtitle')?.textContent.trim().replace(/\*→\*/gi,'');
+		//   .qtitle           -> processAnser.php での設問定義
+		//   .p.question_text  -> research-plus.net での設問定義 
+		const questionTitle = document.querySelector('.qtitle','p.question_text')?.textContent.trim().replace(/\*→\*/gi,'');
 
 		// 1. 検索を高速化（Setオブジェクト化）
 		const targetLabelSet = new Set([
@@ -166,6 +170,7 @@ javascript:void(
 			['次の選択肢の中からお菓子を選んでください。'				,'チョコレート'],
 			['次の選択肢から、植物ではないものを選んでください。'		,'チンパンジー'],
 			['次の選択肢の中から「スポーツ」を選んでください。'			,'野球'],
+			['次の選択肢のうち、最も適切でないものを選んでください。'	,'石は走る'],
 		]);
 
 		// 検査用コード
