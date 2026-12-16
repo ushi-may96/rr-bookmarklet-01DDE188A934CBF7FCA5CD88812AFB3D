@@ -1,6 +1,6 @@
 javascript:void(
 (function(){
-	const scriptVersion = '1.20261126.31';
+	const scriptVersion = '1.20261126.35';
 
 	console.clear();
 	console.log('rr.js start',`ver=${scriptVersion}`);
@@ -154,7 +154,7 @@ javascript:void(
 		//   Tampermonkeyによるハイライト処理の影響を除去するため、ハイライトキーワードはから文字にリプレース
 		//   .qtitle           -> processAnser.php での設問定義
 		//   .p.question_text  -> research-plus.net での設問定義 
-		const questionTitle = document.querySelector('.qtitle','p.question_text')?.textContent.trim().replace(/\*→\*/gi,'');
+		const questionTitle = document.querySelector('.qtitle,p.question_text')?.textContent.trim().replace(/\*→\*/gi,'');
 
 		// 1. 検索を高速化（Setオブジェクト化）
 		const targetLabelSet = new Set([
