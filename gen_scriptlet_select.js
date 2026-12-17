@@ -1,6 +1,6 @@
 javascript:void(
 (function(){
-	const scriptVersion = '1.20261126.35';
+	const scriptVersion = '1.20261126.42';
 
 	console.clear();
 	console.log('rr.js start',`ver=${scriptVersion}`);
@@ -336,7 +336,7 @@ javascript:void(
 	function selectByText() {
 		// 探したいキーワードのリスト
 		const age = getMyAge();
-		const items = ['1975', /10/,
+		const items = ['1975', /^10月?$/,
 				'50代男性','システム','開発','IT','エンジニア',
 				'技術','情報','九州','ホンダ',/^フィット$/,
 				'課長', '300～', '400～', /400(?:万円)?～'/, '～500','日本',
@@ -366,7 +366,7 @@ javascript:void(
 				});	
 
 				if (isMatch) {
-					console.log(`見つかった: ${text}`);
+					console.log(`[ selectByText ] 見つかった: ${text}`);
 					
 					sel.value = opt.value; // 値を変更
 					sel.dispatchEvent(new Event('change', { bubbles: true })); // イベント発生
